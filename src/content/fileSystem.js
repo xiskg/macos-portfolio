@@ -11,21 +11,14 @@
 import {
   profile,
   projects,
-  devProjects,
   experience,
   education,
   skills,
-  metrics,
   resumeText,
-  devResumeText,
   creditsText,
 } from './portfolio.js'
 
 export const ROOT = 'Macintosh HD'
-
-// The legacy developer persona is retired; engineering lives at /dev/.
-export const setFSPersona = () => {}
-export const isDev = () => false
 
 const txt = (name, content) => ({ name, type: 'txt', content })
 const img = (name, projectId) => ({ name, type: 'img', projectId })
@@ -78,9 +71,9 @@ Want the full case study walkthrough? Just ask: ${profile.email}
 }
 
 const jobText = (j) => `${j.role.toUpperCase()}
-${j.company} · ${j.period} · ${j.location}
+${j.company} · ${j.period}${j.location ? ` · ${j.location}` : ''}
 ${'='.repeat(40)}
-
+${j.summary ? `\n${j.summary}\n` : ''}
 ${j.bullets.map((b) => `  • ${b}`).join('\n\n')}
 `
 
@@ -89,46 +82,36 @@ ${j.bullets.map((b) => `  • ${b}`).join('\n\n')}
 // ---------------------------------------------------------------------------
 
 export function getTree() {
-  const d = isDev()
-  const activeProjects = d ? devProjects : projects
-  const activeExp = d ? [] : experience // Dev has no experience array yet
-  const resumeName = 'Resume.txt'
-  const resumeTxt = d ? devResumeText : resumeText
-
   return folder(ROOT, [
-    folder('Portfolio', activeProjects.flatMap((p) => [
+    folder('Portfolio', projects.flatMap((p) => [
       folder(p.name, [
-        txt(d ? 'README.txt' : 'Case Study.txt', projectReadme(p)),
+        txt('Case Study.txt', projectReadme(p)),
         ...(p.hero ? [img('Hero Image.png', p.id)] : []),
-        ...(d && p.private ? [] : [webloc(d ? 'View Source.webloc' : 'Open in Safari.webloc', d ? p.url : `case:${p.id}`, !!d)]),
+        webloc('Open in Safari.webloc', `case:${p.id}`, false),
       ]),
     ])),
-    ...(activeExp.length > 0 ? [
+    ...(experience.length > 0 ? [
       folder('Work Experience', [
-        ...activeExp.map((j) => txt(`${j.company} — ${j.role}.txt`, jobText(j))),
+        ...experience.map((j) => txt(`${j.company} — ${j.role}.txt`, jobText(j))),
         webloc('LinkedIn Profile.webloc', profile.linkedin, true),
       ])
     ] : []),
 
-    txt(resumeName, resumeTxt),
+    txt('Resume.txt', resumeText),
     txt('Credits.txt', creditsText),
-    webloc('Product Design.webloc', '/product-design/', true),
-    ...(d ? [webloc('GitHub.webloc', profile.github, true)] : []),
+    webloc('GitHub.webloc', profile.github, true),
     webloc('LinkedIn.webloc', profile.linkedin, true),
     webloc('Contact.webloc', `mailto:${profile.email}`, true),
   ])
 }
 
 export function getDesktopItemNames() {
-  const d = isDev()
   return [
     'Portfolio',
-    ...(d ? [] : ['Work Experience']),
-
+    'Work Experience',
     'Resume.txt',
     'Credits.txt',
-    'Product Design.webloc',
-    ...(d ? ['GitHub.webloc'] : []),
+    'GitHub.webloc',
     'LinkedIn.webloc',
     'Contact.webloc',
   ]

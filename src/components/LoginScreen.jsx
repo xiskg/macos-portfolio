@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDesktop } from '../system/DesktopContext.jsx'
 import { useClock } from '../system/useClock.js'
+import { profile } from '../content/portfolio.js'
 import Icon from './Icon.jsx'
 
 export default function LoginScreen({ onLogin, onPersonaSelected, onSleep }) {
@@ -29,8 +30,8 @@ export default function LoginScreen({ onLogin, onPersonaSelected, onSleep }) {
             <div className="loginscreen-avatar">
               <Icon name="photos" size={50} />
             </div>
-            <div className="loginscreen-name">João de Almeida</div>
-            <div className="loginscreen-role">Brand Designer</div>
+            <div className="loginscreen-name">{profile.name}</div>
+            <div className="loginscreen-role">{profile.role}</div>
           </div>
         </div>
       </div>

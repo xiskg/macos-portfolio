@@ -81,13 +81,9 @@ export default function Desktop() {
 function DesktopIcon({ item, pos, selected, registerRef, onSelect, onOpen, onMove }) {
   const [dragPos, setDragPos] = useState(null)
   const state = useRef(null)
-  const dragged = useRef(false)
-  const isProductDesign = item.node.url === '/product-design/'
-  const Tag = isProductDesign ? 'a' : 'div'
 
   const onPointerDown = (e) => {
     if (e.button !== 0) return
-    dragged.current = false
     onSelect(e.shiftKey || e.metaKey)
     state.current = { sx: e.clientX, sy: e.clientY, moved: false }
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -110,7 +106,6 @@ function DesktopIcon({ item, pos, selected, registerRef, onSelect, onOpen, onMov
   const onPointerUp = () => {
     const s = state.current
     state.current = null
-    dragged.current = !!s?.moved
     if (s?.moved && dragPos) {
       onMove(dragPos)
       setDragPos(null)
@@ -120,28 +115,21 @@ function DesktopIcon({ item, pos, selected, registerRef, onSelect, onOpen, onMov
   const p = dragPos ?? pos
 
   return (
-    <Tag
-      {...(isProductDesign ? {
-        href: item.node.url,
-        target: '_blank',
-        rel: 'noopener',
-        'aria-label': 'Product Design (opens in a new tab)',
-        onClick: (e) => { if (dragged.current && e.detail !== 0) e.preventDefault() },
-      } : {})}
+    <div
       ref={registerRef}
       data-select-item
-      className={`dicon${isProductDesign ? ' dicon-link' : ''}${selected ? ' selected' : ''}`}
+      className={`dicon${selected ? ' selected' : ''}`}
       style={{ left: p.x, top: p.y }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      onDoubleClick={isProductDesign ? undefined : onOpen}
+      onDoubleClick={onOpen}
       onContextMenu={(e) => e.preventDefault()}
     >
       <div className="dicon-img">
         <Icon name={iconForNode(item.node)} size={54} />
       </div>
-      <div className="dicon-label">{isProductDesign ? 'Product Design' : item.node.name.replace(/\.([^.]+)$/, '\u200B.$1')}</div>
-    </Tag>
+      <div className="dicon-label">{item.node.name.replace(/\.([^.]+)$/, '\u200B.$1')}</div>
+    </div>
   )
 }
