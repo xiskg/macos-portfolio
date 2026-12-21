@@ -28,46 +28,33 @@ const folder = (name, children) => ({ name, type: 'folder', children })
 
 
 const projectReadme = (p) => {
-  if (p.stack) {
-    return `${p.name.toUpperCase()}
-${'='.repeat(p.name.length)}
-Stack: ${p.stack.join(', ')}
-
-${p.tagline}
-
-${p.contribution || ""}
-${p.status || ""}
-
-${p.sections ? p.sections.map((s) => `${s.title.toUpperCase()}
-${'-'.repeat(s.title.length)}
-${s.text}`).join('\n\n') + '\n\n' : ''}${p.private ? 'Note: Repository is strictly private.' : `Source code: ${p.url}`}
-${p.stars ? `Stars: ${p.stars} ★\n` : ''}`
+  const lines = [p.name.toUpperCase(), '='.repeat(p.name.length), [p.client, p.year, p.kind].filter(Boolean).join(' · '), '', p.tagline, '']
+  if (p.role) lines.push(`Role: ${p.role}`)
+  if (p.team) lines.push(`Team: ${p.team}`)
+  if (p.scope) lines.push(`Scope: ${p.scope}`)
+  if (p.role || p.team || p.scope) lines.push('')
+  if (p.contribution) lines.push(p.contribution, '')
+  if (p.status) lines.push(`Status: ${p.status}`, '')
+  if (p.categories?.length) lines.push(`Categories: ${p.categories.join(', ')}`)
+  if (p.stack?.length) lines.push(`Stack: ${p.stack.join(', ')}`)
+  if (p.categories?.length || p.stack?.length) lines.push('')
+  ;(p.sections || []).forEach((s) => {
+    lines.push(s.title.toUpperCase(), '-'.repeat(s.title.length), s.text, '')
+  })
+  if (p.deliverables?.length) {
+    lines.push('DELIVERABLES', '------------', ...p.deliverables.map((t) => `  • ${t}`), '')
   }
-  return `${p.name.toUpperCase()}
-${'='.repeat(p.name.length)}
-${p.client} · ${p.year} · ${p.kind}
-
-${p.tagline}
-
-${p.contribution || ""}
-${p.status || ""}
-
-${p.sections
-  .map((s) => `${s.title.toUpperCase()}
-${'-'.repeat(s.title.length + 4)}
-${s.text}`)
-  .join('\n\n')}
-
-DELIVERABLES
-------------
-${p.deliverables.map((t) => `  • ${t}`).join('\n')}
-
-${p.testimonial ? "CLIENT FEEDBACK\n" + p.testimonial + "\n" + p.testimonialAuthor : ""}
-${p.credits || ""}
-${p.artworks ? Object.values(p.artworks).map(a => a.caption + " Credit: " + a.credit).join("\n") : ""}
-
-Want the full case study walkthrough? Just ask: ${profile.email}
-`
+  if (p.testimonial) lines.push('CLIENT FEEDBACK', `${p.testimonial} — ${p.testimonialAuthor}`, '')
+  if (p.credits) lines.push(p.credits, '')
+  if (p.artworks) {
+    Object.values(p.artworks).forEach((a) => lines.push(`${a.caption} Credit: ${a.credit}.`))
+    lines.push('')
+  }
+  if (p.links?.length) {
+    lines.push('LINKS', '-----', ...p.links.map((l) => `  • ${l.label}: ${l.url}`), '')
+  }
+  lines.push(`Want the full case study walkthrough? Just ask: ${profile.email}`)
+  return lines.join('\n')
 }
 
 const jobText = (j) => `${j.role.toUpperCase()}

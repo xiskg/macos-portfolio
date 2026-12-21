@@ -1,4 +1,12 @@
 import { brandingCases29 } from './brandingCases29.js'
+import { angatuGuia } from './cases/angatu-guia.js'
+import { pimcora } from './cases/pimcora.js'
+import { clientPortal } from './cases/client-portal.js'
+import { cloudOptimizer } from './cases/cloud-optimizer.js'
+import { casaosMcp } from './cases/casaos-mcp.js'
+import { bunkerOutreach } from './cases/bunker-outreach.js'
+import { grimorio } from './cases/grimorio.js'
+import { fastGovBid } from './cases/fastgovbid.js'
 // ============================================================================
 //  PORTFOLIO CONTENT — SINGLE SOURCE OF TRUTH
 //  ----------------------------------------------------------------------------
@@ -85,11 +93,13 @@ export const skills = [
   },
 ]
 
-// Each project becomes: a folder in ~/Portfolio, a page in Safari,
-// an album in Photos and a searchable item in Spotlight.
-// Images are served from the original portfolio's CDN.
-export const projects = [
-  ...brandingCases29,
+// ---------------------------------------------------------------------------
+//  Brand cases — legacy inline cases + brandingCases29 (Anthony Baratta)
+//  Every project becomes: a folder in ~/Portfolio, a page in Safari,
+//  an album in Photos and a searchable item in Spotlight.
+// ---------------------------------------------------------------------------
+
+const legacyBrandCases = [
   {
     id: 'poliana-pionorio',
     name: 'Poliana Pionório',
@@ -390,6 +400,25 @@ export const projects = [
   },
 ]
 
+const brandCases = [...brandingCases29, ...legacyBrandCases].map((p, i) => ({
+  categories: ['Brand'],
+  featured: false,
+  order: 9 + i,
+  ...p,
+}))
+
+export const projects = [
+  angatuGuia,
+  pimcora,
+  clientPortal,
+  cloudOptimizer,
+  casaosMcp,
+  bunkerOutreach,
+  grimorio,
+  fastGovBid,
+  ...brandCases,
+].sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+
 export const experience = [
   {
     id: 'dotbrands',
@@ -477,7 +506,7 @@ ${resumeProjects.length ? `
 SELECTED PROJECTS
 -----------------
 ${resumeProjects
-  .map((p) => `• ${p.name} — ${p.resumeLine}\n  ${p.links.map((l) => l.url.replace(/^https?:\/\/(www\.)?/, '')).join(' · ')}`)
+  .map((p) => `• ${p.name} — ${p.resumeLine}\n  ${p.links.filter((l) => !l.resumeSkip).map((l) => l.url.replace(/^https?:\/\/(www\.)?/, '')).join(' · ')}`)
   .join('\n')}
 ` : ''}
 EDUCATION & LANGUAGES
