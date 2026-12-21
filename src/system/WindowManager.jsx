@@ -148,6 +148,9 @@ export function WindowManagerProvider({ children }) {
         case 'img':
           openWindow('photos', { props: { projectId: node.projectId } })
           break
+        case 'pdf':
+          window.open(node.url, '_blank', 'noopener')
+          break
         case 'webloc':
           if (node.url.startsWith('mailto:')) {
             window.location.href = node.url

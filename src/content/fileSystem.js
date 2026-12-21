@@ -21,6 +21,7 @@ import {
 export const ROOT = 'Macintosh HD'
 
 const txt = (name, content) => ({ name, type: 'txt', content })
+const pdf = (name, url) => ({ name, type: 'pdf', url })
 const img = (name, projectId) => ({ name, type: 'img', projectId })
 const webloc = (name, url, external = true) => ({ name, type: 'webloc', url, external })
 const folder = (name, children) => ({ name, type: 'folder', children })
@@ -85,6 +86,7 @@ export function getTree() {
     ] : []),
 
     txt('Resume.txt', resumeText),
+    pdf('Resume.pdf', '/resume/joao-de-almeida-design-engineer.pdf'),
     txt('Credits.txt', creditsText),
     webloc('GitHub.webloc', profile.github, true),
     webloc('LinkedIn.webloc', profile.linkedin, true),
@@ -97,6 +99,7 @@ export function getDesktopItemNames() {
     'Portfolio',
     'Work Experience',
     'Resume.txt',
+    'Resume.pdf',
     'Credits.txt',
     'GitHub.webloc',
     'LinkedIn.webloc',
@@ -143,6 +146,8 @@ export function kindOf(node) {
       return 'Folder'
     case 'txt':
       return 'Plain Text'
+    case 'pdf':
+      return 'PDF Document'
     case 'img':
       return 'PNG Image'
     case 'webloc':
@@ -155,6 +160,7 @@ export function kindOf(node) {
 export function sizeOf(node) {
   if (node.type === 'folder') return '—'
   if (node.type === 'txt') return `${(node.content?.length ?? 0) + 512} B`
+  if (node.type === 'pdf') return '258 KB'
   if (node.type === 'img') return '2.4 MB'
   return '1 KB'
 }
