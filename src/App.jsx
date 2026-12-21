@@ -14,6 +14,7 @@ import ControlCenter from './components/ControlCenter.jsx'
 import NotificationCenter from './components/NotificationCenter.jsx'
 import Icon from './components/Icon.jsx'
 import MobileNotice from './components/MobileNotice.jsx'
+import { profile } from './content/portfolio.js'
 
 const OVERLAY_CHROME = new Set(['safari']) // apps that draw their own toolbar
 
@@ -77,8 +78,8 @@ function PowerOffScreen({ onPowerOn }) {
     <div className="poweroff" style={{ backgroundImage: `url('/wallpapers/custom.jpg')` }}>
       <div className="poweroff-blur" />
       <div className="poweroff-content">
-        <h1>João de Almeida</h1>
-        <p>Brand & Visual Design</p>
+        <h1>{profile.name}</h1>
+        <p>{profile.role}</p>
 
         <button onClick={onPowerOn} className="poweroff-btn">
           <Icon name="apple" size={32} />

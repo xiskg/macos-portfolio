@@ -182,17 +182,6 @@ textarea:focus {
   touch-action: none;
 }
 
-.dicon-link {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.dicon-link:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
 .dicon-img {
   width: 56px;
   height: 56px;

@@ -11,23 +11,17 @@
 import {
   profile,
   projects,
-  devProjects,
   experience,
   education,
   skills,
-  metrics,
   resumeText,
-  devResumeText,
   creditsText,
 } from './portfolio.js'
 
 export const ROOT = 'Macintosh HD'
 
-// The legacy developer persona is retired; engineering lives at /dev/.
-export const setFSPersona = () => {}
-export const isDev = () => false
-
 const txt = (name, content) => ({ name, type: 'txt', content })
+const pdf = (name, url) => ({ name, type: 'pdf', url })
 const img = (name, projectId) => ({ name, type: 'img', projectId })
 const webloc = (name, url, external = true) => ({ name, type: 'webloc', url, external })
 const folder = (name, children) => ({ name, type: 'folder', children })
@@ -35,52 +29,39 @@ const folder = (name, children) => ({ name, type: 'folder', children })
 
 
 const projectReadme = (p) => {
-  if (p.stack) {
-    return `${p.name.toUpperCase()}
-${'='.repeat(p.name.length)}
-Stack: ${p.stack.join(', ')}
-
-${p.tagline}
-
-${p.contribution || ""}
-${p.status || ""}
-
-${p.sections ? p.sections.map((s) => `${s.title.toUpperCase()}
-${'-'.repeat(s.title.length)}
-${s.text}`).join('\n\n') + '\n\n' : ''}${p.private ? 'Note: Repository is strictly private.' : `Source code: ${p.url}`}
-${p.stars ? `Stars: ${p.stars} ★\n` : ''}`
+  const lines = [p.name.toUpperCase(), '='.repeat(p.name.length), [p.client, p.year, p.kind].filter(Boolean).join(' · '), '', p.tagline, '']
+  if (p.role) lines.push(`Role: ${p.role}`)
+  if (p.team) lines.push(`Team: ${p.team}`)
+  if (p.scope) lines.push(`Scope: ${p.scope}`)
+  if (p.role || p.team || p.scope) lines.push('')
+  if (p.contribution) lines.push(p.contribution, '')
+  if (p.status) lines.push(`Status: ${p.status}`, '')
+  if (p.categories?.length) lines.push(`Categories: ${p.categories.join(', ')}`)
+  if (p.stack?.length) lines.push(`Stack: ${p.stack.join(', ')}`)
+  if (p.categories?.length || p.stack?.length) lines.push('')
+  ;(p.sections || []).forEach((s) => {
+    lines.push(s.title.toUpperCase(), '-'.repeat(s.title.length), s.text, '')
+  })
+  if (p.deliverables?.length) {
+    lines.push('DELIVERABLES', '------------', ...p.deliverables.map((t) => `  • ${t}`), '')
   }
-  return `${p.name.toUpperCase()}
-${'='.repeat(p.name.length)}
-${p.client} · ${p.year} · ${p.kind}
-
-${p.tagline}
-
-${p.contribution || ""}
-${p.status || ""}
-
-${p.sections
-  .map((s) => `${s.title.toUpperCase()}
-${'-'.repeat(s.title.length + 4)}
-${s.text}`)
-  .join('\n\n')}
-
-DELIVERABLES
-------------
-${p.deliverables.map((t) => `  • ${t}`).join('\n')}
-
-${p.testimonial ? "CLIENT FEEDBACK\n" + p.testimonial + "\n" + p.testimonialAuthor : ""}
-${p.credits || ""}
-${p.artworks ? Object.values(p.artworks).map(a => a.caption + " Credit: " + a.credit).join("\n") : ""}
-
-Want the full case study walkthrough? Just ask: ${profile.email}
-`
+  if (p.testimonial) lines.push('CLIENT FEEDBACK', `${p.testimonial} — ${p.testimonialAuthor}`, '')
+  if (p.credits) lines.push(p.credits, '')
+  if (p.artworks) {
+    Object.values(p.artworks).forEach((a) => lines.push(`${a.caption} Credit: ${a.credit}.`))
+    lines.push('')
+  }
+  if (p.links?.length) {
+    lines.push('LINKS', '-----', ...p.links.map((l) => `  • ${l.label}: ${l.url}`), '')
+  }
+  lines.push(`Want the full case study walkthrough? Just ask: ${profile.email}`)
+  return lines.join('\n')
 }
 
 const jobText = (j) => `${j.role.toUpperCase()}
-${j.company} · ${j.period} · ${j.location}
+${j.company} · ${j.period}${j.location ? ` · ${j.location}` : ''}
 ${'='.repeat(40)}
-
+${j.summary ? `\n${j.summary}\n` : ''}
 ${j.bullets.map((b) => `  • ${b}`).join('\n\n')}
 `
 
@@ -89,46 +70,38 @@ ${j.bullets.map((b) => `  • ${b}`).join('\n\n')}
 // ---------------------------------------------------------------------------
 
 export function getTree() {
-  const d = isDev()
-  const activeProjects = d ? devProjects : projects
-  const activeExp = d ? [] : experience // Dev has no experience array yet
-  const resumeName = 'Resume.txt'
-  const resumeTxt = d ? devResumeText : resumeText
-
   return folder(ROOT, [
-    folder('Portfolio', activeProjects.flatMap((p) => [
+    folder('Portfolio', projects.flatMap((p) => [
       folder(p.name, [
-        txt(d ? 'README.txt' : 'Case Study.txt', projectReadme(p)),
+        txt('Case Study.txt', projectReadme(p)),
         ...(p.hero ? [img('Hero Image.png', p.id)] : []),
-        ...(d && p.private ? [] : [webloc(d ? 'View Source.webloc' : 'Open in Safari.webloc', d ? p.url : `case:${p.id}`, !!d)]),
+        webloc('Open in Safari.webloc', `case:${p.id}`, false),
       ]),
     ])),
-    ...(activeExp.length > 0 ? [
+    ...(experience.length > 0 ? [
       folder('Work Experience', [
-        ...activeExp.map((j) => txt(`${j.company} — ${j.role}.txt`, jobText(j))),
+        ...experience.map((j) => txt(`${j.company} — ${j.role}.txt`, jobText(j))),
         webloc('LinkedIn Profile.webloc', profile.linkedin, true),
       ])
     ] : []),
 
-    txt(resumeName, resumeTxt),
+    txt('Resume.txt', resumeText),
+    pdf('Resume.pdf', '/resume/joao-de-almeida-design-engineer.pdf'),
     txt('Credits.txt', creditsText),
-    webloc('Product Design.webloc', '/product-design/', true),
-    ...(d ? [webloc('GitHub.webloc', profile.github, true)] : []),
+    webloc('GitHub.webloc', profile.github, true),
     webloc('LinkedIn.webloc', profile.linkedin, true),
     webloc('Contact.webloc', `mailto:${profile.email}`, true),
   ])
 }
 
 export function getDesktopItemNames() {
-  const d = isDev()
   return [
     'Portfolio',
-    ...(d ? [] : ['Work Experience']),
-
+    'Work Experience',
     'Resume.txt',
+    'Resume.pdf',
     'Credits.txt',
-    'Product Design.webloc',
-    ...(d ? ['GitHub.webloc'] : []),
+    'GitHub.webloc',
     'LinkedIn.webloc',
     'Contact.webloc',
   ]
@@ -173,6 +146,8 @@ export function kindOf(node) {
       return 'Folder'
     case 'txt':
       return 'Plain Text'
+    case 'pdf':
+      return 'PDF Document'
     case 'img':
       return 'PNG Image'
     case 'webloc':
@@ -185,6 +160,7 @@ export function kindOf(node) {
 export function sizeOf(node) {
   if (node.type === 'folder') return '—'
   if (node.type === 'txt') return `${(node.content?.length ?? 0) + 512} B`
+  if (node.type === 'pdf') return '258 KB'
   if (node.type === 'img') return '2.4 MB'
   return '1 KB'
 }

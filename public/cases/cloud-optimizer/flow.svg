@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-labelledby="co-flow-title co-flow-desc">
+  <title id="co-flow-title">Cloud Optimizer — state model</title>
+  <desc id="co-flow-desc">Diagram reconstructed from the public source: workspace focus events and two-second polling feed OptimizerManager, which controls macOS services and publishes SwiftUI state; an inactivity timer restores services after a grace period.</desc>
+  <defs>
+    <marker id="co-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6b82"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="520" fill="#f5f6f8"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <text x="48" y="58" font-size="22" font-weight="700" fill="#1c1c1e">Cloud Optimizer — how the state is coordinated</text>
+    <text x="48" y="82" font-size="13.5" fill="#6b7280">Reconstructed from the public source. No privileged commands are shown.</text>
+
+    <!-- inputs -->
+    <rect x="48" y="128" width="248" height="112" rx="16" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="72" y="164" font-size="15" font-weight="650" fill="#1c1c1e">Workspace notifications</text>
+    <text x="72" y="188" font-size="13" fill="#4b5563">Frontmost application changes</text>
+    <text x="72" y="209" font-size="13" fill="#4b5563">Target app enters or leaves focus</text>
+
+    <rect x="48" y="268" width="248" height="112" rx="16" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="72" y="304" font-size="15" font-weight="650" fill="#1c1c1e">Status check — 2 s</text>
+    <text x="72" y="328" font-size="13" fill="#4b5563">Observed service state, override flag</text>
+    <text x="72" y="349" font-size="13" fill="#4b5563">and inactivity countdown</text>
+
+    <!-- manager -->
+    <rect x="384" y="148" width="300" height="212" rx="20" fill="#10233f"/>
+    <text x="410" y="190" font-size="16" font-weight="700" fill="#ffffff">OptimizerManager</text>
+    <text x="410" y="214" font-size="12.5" fill="#9fb6d8">single source of truth</text>
+    <g font-size="13" fill="#dbe7f7">
+      <text x="410" y="252">• manual override</text>
+      <text x="410" y="278">• observed service state</text>
+      <text x="410" y="304">• inactivity timer</text>
+      <text x="410" y="330">• timer end date</text>
+    </g>
+
+    <!-- outputs -->
+    <rect x="772" y="128" width="300" height="112" rx="16" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="796" y="164" font-size="15" font-weight="650" fill="#1c1c1e">Service controls</text>
+    <text x="796" y="188" font-size="13" fill="#4b5563">Suspend rapportd · bring awdl0 down</text>
+    <text x="796" y="209" font-size="13" fill="#4b5563">Restore when the grace period ends</text>
+
+    <rect x="772" y="268" width="300" height="112" rx="16" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="796" y="304" font-size="15" font-weight="650" fill="#1c1c1e">SwiftUI state</text>
+    <text x="796" y="328" font-size="13" fill="#4b5563">Menu bar status, popover cards,</text>
+    <text x="796" y="349" font-size="13" fill="#4b5563">live countdown</text>
+
+    <!-- arrows -->
+    <g fill="none" stroke="#5b6b82" stroke-width="2.2" marker-end="url(#co-arrow)">
+      <path d="M296 184H374"/>
+      <path d="M296 324H340V280H374"/>
+      <path d="M684 206H772"/>
+      <path d="M684 302H772"/>
+    </g>
+
+    <!-- note -->
+    <rect x="48" y="418" width="1024" height="62" rx="14" fill="#e9eef5"/>
+    <text x="72" y="446" font-size="13" font-weight="600" fill="#1c1c1e">Bounded grace period</text>
+    <text x="72" y="466" font-size="12.5" fill="#4b5563">Starting the timer invalidates the previous one; its completion restores services and clears the countdown. Automatic focus detection targets the native app — browser sessions use manual override.</text>
+  </g>
+</svg>

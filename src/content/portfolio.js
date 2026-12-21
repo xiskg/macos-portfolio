@@ -1,9 +1,16 @@
 import { brandingCases29 } from './brandingCases29.js'
+import { angatuGuia } from './cases/angatu-guia.js'
+import { pimcora } from './cases/pimcora.js'
+import { clientPortal } from './cases/client-portal.js'
+import { cloudOptimizer } from './cases/cloud-optimizer.js'
+import { casaosMcp } from './cases/casaos-mcp.js'
+import { bunkerOutreach } from './cases/bunker-outreach.js'
+import { grimorio } from './cases/grimorio.js'
+import { fastGovBid } from './cases/fastgovbid.js'
 // ============================================================================
 //  PORTFOLIO CONTENT — SINGLE SOURCE OF TRUTH
 //  ----------------------------------------------------------------------------
-//  Real data imported from https://github.com/xiskg/personal-website
-//  (João de Almeida — Senior Brand & Visual Designer).
+//  João de Almeida — Design Engineer.
 //  Every app on this desktop reads from this file.
 // ============================================================================
 
@@ -12,49 +19,73 @@ export const profile = {
   shortName: 'João',
   username: 'joao', // used in the Terminal prompt
   machineName: 'joaos-macbook',
-  role: 'Senior Brand & Visual Designer',
-  tagline: 'Every great brand starts as a sketch.',
-  location: 'Brazil — working worldwide',
+  role: 'Design Engineer',
+  headline: 'Design Engineer | Product Design, Frontend Engineering & AI',
+  tagline: 'I design and build digital experiences at the intersection of craft, code, and AI.',
+  location: 'Sorocaba, Brazil — working worldwide',
+  resumeLocation: 'Sorocaba, Brazil · Remote (worldwide, US/EU timezone overlap)',
+  phone: '+55 15 99125-5609',
   email: 'joaoadriano.psd@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jojoao/',
   github: 'https://github.com/xiskg',
-  website: 'https://github.com/xiskg/personal-website',
+  website: 'https://dealmeida.me',
   yearsOfExperience: 5,
   availableForWork: true,
-  languages: ['Portuguese — native', 'English — fluent', 'Spanish — basic'],
+  languages: ['Portuguese — native', 'English — fluent (EF SET 76/100, C2, 2025)', 'Spanish — reading/listening'],
   aboutShort:
-    'Strategic brand designer turning business goals into identities people ' +
-    'actually remember. 5+ years shipping brands across LATAM and North ' +
-    'America, from the first pencil stroke to the final guideline.',
+    'Brazil-based Design Engineer bridging product design, frontend engineering, and AI-enabled ' +
+    'development, with a background in brand systems and full-stack software development. I translate ' +
+    'business problems into product concepts, build cohesive design systems, design complex user journeys, ' +
+    'and bring ideas to life through interfaces, code, integrations, and automation.',
+  summary:
+    'Design Engineer bridging product design, frontend engineering, and AI-enabled development, with a ' +
+    'background in brand systems and full-stack software. I take products from concept to production code: ' +
+    'information architecture, interaction design, design systems in Figma and in React/TypeScript, and ' +
+    'polished, accessible interfaces shipped without a handoff gap. Recent work spans a complex B2B SaaS ' +
+    'platform, an AI-powered PWA for a retail client, a B2B client portal, and my own e-commerce operation ' +
+    'with a 3D product configurator.',
 }
 
 export const aboutParagraphs = [
-  `I'm João — Brazilian, brand-obsessed, and convinced that strategy and craft ` +
-    `are the same discipline held in one hand.`,
-  `Right now I lead a four-designer team at DotBrands. Before that: a ` +
-    `creative-studio sprint across US & LATAM tech and luxury, a typography ` +
-    `specialization in Toronto, and 550+ shipped assets that taught me speed ` +
-    `without sloppiness.`,
-  `Brands live or die on the gap between what a business means and what people ` +
-    `see. My job is closing that gap — and teaching the team beside me to close ` +
-    `it without me.`,
-  `This desktop is my portfolio — poke around! Open the Portfolio folder for ` +
-    `the case studies, browse them in Safari, flip through the artwork in ` +
-    `Photos, or press ⌘Space to search everything with Spotlight.`,
+  `I'm João — a Design Engineer working where product design, frontend engineering ` +
+    `and AI meet. Brand and visual design shaped how I see communication; software ` +
+    `shaped how I think about systems.`,
+  `Today I take products from concept to production code: information architecture, ` +
+    `interaction design, design systems in Figma and in React/TypeScript, and polished, ` +
+    `accessible interfaces shipped without a handoff gap.`,
+  `My work spans a complex B2B SaaS platform, an AI-powered PWA for a board game ` +
+    `store, a B2B client portal, my own handmade notebook atelier, native tools for ` +
+    `macOS and open-source AI infrastructure — grounded in brand systems and ` +
+    `full-stack development.`,
+  `This desktop is my portfolio — poke around! Open the Portfolio folder for the ` +
+    `case studies, browse them in Safari, flip through the interface work in Photos, ` +
+    `or press ⌘Space to search everything with Spotlight.`,
 ]
 
 export const skills = [
   {
-    group: 'Strategy',
-    items: ['Brand Strategy', 'Brand Architecture', 'Go-to-Market', 'Brand Workshops', 'User Research', 'Competitor Analysis'],
+    group: 'Product Design',
+    items: ['UX/UI', 'Information Architecture', 'Complex Workflows', 'Dashboards', 'Onboarding', 'Interaction Design', 'Prototyping in Figma and in code'],
   },
   {
-    group: 'Design',
-    items: ['Art Direction', 'Advanced Typography', 'Visual Systems', 'Iconography', 'Identity Design'],
+    group: 'Design Systems',
+    items: ['Components', 'Variants', 'Variables & Tokens', 'Theming & Dark Mode', 'Documentation', 'Design-to-Code', 'Accessibility (WCAG-minded interfaces)'],
   },
   {
-    group: 'Delivery',
-    items: ['Brand Guidelines', 'Launch Support', 'Mentoring', 'Design Ops'],
+    group: 'Frontend Engineering',
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML/CSS', 'Responsive Interfaces', 'Component Libraries'],
+  },
+  {
+    group: 'AI-Enabled Development',
+    items: ['AI Agents', 'MCP Integrations', 'Automation', 'Rapid Prototyping with Creative Direction & Technical Review'],
+  },
+  {
+    group: 'Brand Systems',
+    items: ['Brand Strategy', 'Visual Identity', 'Typography', 'Art Direction', 'Guidelines across Digital, Print, Packaging & Motion'],
+  },
+  {
+    group: 'Platforms & Tools',
+    items: ['Figma', 'GitHub Actions', 'Cloudflare', 'Azure', 'Docker', 'SQL'],
   },
   {
     group: 'Languages',
@@ -62,19 +93,13 @@ export const skills = [
   },
 ]
 
-// Field metrics from the "process" section of the original portfolio
-export const metrics = [
-  { value: '15+', label: 'brands researched across the US & LATAM' },
-  { value: '+40%', label: 'qualified leads on a flagship campaign' },
-  { value: '25+', label: 'identities shipped end to end' },
-  { value: '98%', label: 'client satisfaction rate' },
-]
+// ---------------------------------------------------------------------------
+//  Brand cases — legacy inline cases + brandingCases29 (Anthony Baratta)
+//  Every project becomes: a folder in ~/Portfolio, a page in Safari,
+//  an album in Photos and a searchable item in Spotlight.
+// ---------------------------------------------------------------------------
 
-// Each project becomes: a folder in ~/Portfolio, a page in Safari,
-// an album in Photos and a searchable item in Spotlight.
-// Images are served from the original portfolio's CDN.
-export const projects = [
-  ...brandingCases29,
+const legacyBrandCases = [
   {
     id: 'poliana-pionorio',
     name: 'Poliana Pionório',
@@ -375,99 +400,120 @@ export const projects = [
   },
 ]
 
+const brandCases = [...brandingCases29, ...legacyBrandCases].map((p, i) => ({
+  categories: ['Brand'],
+  featured: false,
+  order: 9 + i,
+  ...p,
+}))
+
+export const projects = [
+  angatuGuia,
+  pimcora,
+  clientPortal,
+  cloudOptimizer,
+  casaosMcp,
+  bunkerOutreach,
+  grimorio,
+  fastGovBid,
+  ...brandCases,
+].sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+
 export const experience = [
   {
     id: 'dotbrands',
     company: 'DotBrands',
-    role: 'Senior Brand Designer',
-    period: '2023 — Present',
-    location: 'Brazil',
+    role: 'Design Engineer',
+    period: 'Sep 2023 — Present',
+    location: 'Remote',
+    summary:
+      'Independent design engineering practice connecting product design, frontend engineering, brand systems, and AI-enabled development for international clients.',
     bullets: [
-      'Leading a 4-designer team through a complete brand architecture overhaul — 8 product lines unified under one scalable visual system.',
-      'Site redesign drove +22% conversion.',
-      'Teaching the team to close the gap between business meaning and what people see — without me in the room.',
+      'Product design and design systems for a complex B2B SaaS platform: search and detail workflows, onboarding, pipeline, proposals, dark mode, and a documented component system.',
+      'Design-to-code implementation with React, TypeScript, and Tailwind CSS, from landing pages and pricing to in-product interfaces.',
+      'Commercial websites and e-commerce: brand, UX, build, integrations, analytics, and SEO, in English and Spanish.',
+      'Brand identity systems across digital, print, packaging, and motion.',
+      'AI-assisted workflows and automation to shorten the path from concept to working product.',
     ],
   },
   {
     id: 'nexus',
     company: 'Nexus Creative Studio',
     role: 'Brand Designer',
-    period: '2022 — 2023',
-    location: 'US & LATAM',
+    period: 'Jun 2022 — Sep 2023',
     bullets: [
-      '15+ full identities for tech and luxury clients across the US and LATAM.',
-      'Averaged +60% social engagement after launch.',
+      'Developed visual identity systems for 15+ clients in technology and luxury across the US and LATAM.',
+      'Ran the end-to-end design process for major branding projects, from client workshops and concept development to style guides and launch support.',
+      'Built a template-based workflow for high-volume advertising campaigns, improving production speed and design consistency.',
     ],
   },
   {
     id: 'mybrief',
     company: '_mybrief',
     role: 'Graphic Designer',
-    period: '2021 — 2022',
-    location: 'Brazil',
+    period: 'Apr 2021 — May 2022',
     bullets: [
-      '550+ static and video assets for 12 tech clients.',
-      'Rigorous A/B testing lifted average campaign engagement by 50%.',
+      'Created 550+ static and video assets for technology clients, iterating with A/B testing alongside marketing teams.',
+      'Adapted campaign visuals for North American and European audiences.',
+      'Contributed to full branding projects: logo systems, visual research, and style guide development.',
     ],
   },
 ]
 
 export const education = [
   {
-    school: 'Humber College, Toronto',
-    degree: 'Graphic Design for Print & Web',
+    school: 'Humber College, Toronto, Canada',
+    degree: 'Graphic Design for Print and Web',
     period: '2020',
-    detail: 'Graduated top 5% of the class — specialization in Advanced Typography.',
+    detail: 'study abroad, focus on advanced typography',
   },
 ]
-
-// Legacy persona data retired. Current engineering portfolio: /dev/.
-export const devSkills = []
-export const devProjects = []
 
 // ---------------------------------------------------------------------------
 //  Generated documents
 // ---------------------------------------------------------------------------
 
-export const resumeText = `${profile.name.toUpperCase()}
-${profile.role}
-${profile.location}  ·  ${profile.email}
+const resumeProjects = projects.filter((p) => p.resumeLine)
+const resumeSkills = skills.filter((s) => s.group !== 'Languages')
+const webLabel = profile.website.replace(/^https?:\/\/(www\.)?/, '')
+const githubLabel = profile.github.replace(/^https?:\/\/(www\.)?/, '')
+const linkedinLabel = profile.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+
+export const resumeText = `${profile.name.toUpperCase()} — ${profile.role.toUpperCase()}
+${profile.resumeLocation}
+${profile.phone} · ${profile.email}
+${webLabel} · ${githubLabel} · ${linkedinLabel}
 
 SUMMARY
 -------
-${profile.aboutShort}
+${profile.summary}
+
+CORE SKILLS
+-----------
+${resumeSkills.map((s) => `• ${s.group}: ${s.items.join(', ')}`).join('\n')}
 
 EXPERIENCE
 ----------
 ${experience
   .map(
-    (j) => `${j.role} — ${j.company} (${j.period})
-${j.bullets.map((b) => `  • ${b}`).join('\n')}`
+    (j) =>
+      `${j.role} — ${j.company} · ${j.period}${j.location ? ` · ${j.location}` : ''}` +
+      `${j.summary ? `\n${j.summary}` : ''}\n` +
+      j.bullets.map((b) => `• ${b}`).join('\n')
   )
   .join('\n\n')}
-
-SELECTED CASES
---------------
-${projects
-  .map((p) => `${p.name} (${p.year}) — ${p.tagline}
-  Deliverables: ${p.deliverables.join(', ')}`)
-  .join('\n\n')}
-
-SKILLS
-------
-${skills.map((s) => `${s.group}: ${s.items.join(', ')}`).join('\n')}
-
-EDUCATION
----------
-${education.map((e) => `${e.degree} — ${e.school} (${e.period})
-${e.detail}`).join('\n')}
-
-KEY NUMBERS
------------
-${metrics.map((m) => `${m.value} ${m.label}`).join('\n')}
+${resumeProjects.length ? `
+SELECTED PROJECTS
+-----------------
+${resumeProjects
+  .map((p) => `• ${p.name} — ${p.resumeLine}\n  ${p.links.filter((l) => !l.resumeSkip).map((l) => l.url.replace(/^https?:\/\/(www\.)?/, '')).join(' · ')}`)
+  .join('\n')}
+` : ''}
+EDUCATION & LANGUAGES
+---------------------
+${education.map((e) => `• ${e.degree} — ${e.school}, ${e.period} (${e.detail})`).join('\n')}
+• ${profile.languages.join(' · ')}
 `
-
-export const devResumeText = ''
 
 export const creditsText = `MACOS PORTFOLIO — CREDITS
 =========================
@@ -514,9 +560,11 @@ export const mailInbox = [
     body:
       `Hi there,\n\n` +
       `Welcome to my little corner of the internet — a portfolio disguised as macOS.\n\n` +
+      `I'm a Design Engineer: I design and build digital experiences at the intersection of craft, code, and AI.\n` +
+      `This desktop is where that work lives in one place — product design, frontend engineering, design systems and AI.\n\n` +
       `A few tips to get you started:\n` +
       `  • Double-click the Portfolio folder to browse the case studies\n` +
-      `  • Flip through the artwork in Photos — it's all real project work\n` +
+      `  • Flip through the interface work in Photos — it's all real project work\n` +
       `  • Press ⌘Space (or click the magnifier) to search everything with Spotlight\n` +
       `  • Open the Terminal and type "neofetch" for a quick summary of who I am\n` +
       `  • Right-click the desktop to change the wallpaper\n\n` +
@@ -525,40 +573,41 @@ export const mailInbox = [
       `— ${profile.shortName}`,
   },
   {
-    id: 'referral',
-    from: 'Hugo Marum',
-    fromEmail: 'hugo@pradomarum.com.br',
+    id: 'angatu',
+    from: 'Rafael — Angatu',
+    fromEmail: 'rafael@angatu.com.br',
     to: profile.email,
-    subject: 'Sending a founder your way',
+    subject: 'Angatu Guia is live on the tables',
     date: 'Yesterday, 4:12 PM',
     unread: true,
     body:
       `João,\n\n` +
-      `A founder friend of mine is rebranding her fintech and asked who did our ` +
-      `identity. I gave her your email — expect a message from a "Marina" this week.\n\n` +
-      `The "sophisticated equilibrium" line is still working its magic here, by the ` +
-      `way: two new clients this quarter said they picked us because we "looked ` +
-      `modern but trustworthy" — your words, basically, just paying rent now.\n\n` +
-      `Let's grab coffee next time you're in São Paulo. On me — I still owe you one ` +
-      `for talking me out of the navy-and-gold logo.\n\n` +
-      `Abraço,\nHugo`,
+      `Quick update from the store: customers are already scanning boxes at the counter ` +
+      `on their own. The Catan guide is the one everyone tries first — the "what is in ` +
+      `the box" cards did most of the work.\n\n` +
+      `Someone scanned a game we didn't carry yet and it showed up in the collection the ` +
+      `next morning. That part felt like magic to the team.\n\n` +
+      `Let's sit down next month to look at what people are scanning most. I'll bring the numbers.\n\n` +
+      `Abraço,\nRafael`,
   },
   {
-    id: 'conf',
-    from: 'Brand Conf LATAM',
-    fromEmail: 'talks@brandconflatam.com',
+    id: 'bancada',
+    from: 'Marina Costa',
+    fromEmail: 'marina@studiocosta.com',
     to: profile.email,
-    subject: 'Talk proposal: “Strategy and craft, one hand”',
+    subject: 'That 3D workbench',
     date: 'Monday, 11:03 AM',
     unread: false,
     body:
-      `Hi João,\n\n` +
-      `We loved the Nutripharme case in your portfolio and would like to invite ` +
-      `you to speak at Brand Conf LATAM about building color-coded packaging ` +
-      `architectures for large SKU families — it's the kind of unglamorous-sounding ` +
-      `problem our audience actually loses sleep over.\n\n` +
-      `25 minutes, main stage, São Paulo, October. Travel covered. Interested?\n\n` +
-      `— Marília, Programming Committee\nBrand Conf LATAM`,
+      `Oi João,\n\n` +
+      `My notebook from Pimcora arrived last week — and I have to say the Bancada is ` +
+      `what sold me. Spinning the cover around in 3D before ordering made a handmade ` +
+      `object feel sure, not risky.\n\n` +
+      `I showed it to the team here and now everyone wants to know how the configurator ` +
+      `and the production side talk to each other. Did you really wire the whole ` +
+      `atelier into the same system?\n\n` +
+      `Coffee when you're in São Paulo?\n\n` +
+      `— Marina`,
   },
 ]
 
@@ -577,8 +626,8 @@ export const notificationsSeed = [
   {
     app: 'Photos',
     icon: 'photos',
-    title: 'Real artwork inside',
-    body: 'The Photos app is loaded with actual case imagery — Poliana, Prado & Marum, Nutripharme and Checksy.',
+    title: 'Real work inside',
+    body: 'The Photos app is loaded with actual case imagery — product, engineering and brand.',
     time: '2m ago',
   },
   {

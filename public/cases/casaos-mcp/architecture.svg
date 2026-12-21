@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="cm-title cm-desc">
+  <title id="cm-title">CasaOS MCP — protocol boundaries</title>
+  <desc id="cm-desc">Diagram reconstructed from the public source: an AI assistant calls the MCP server over stdio; the server dispatches typed tools through CasaOSClient using HTTP reads and SSH operations against CasaOS metadata, Docker Compose and containers, and maps errors into MCP responses.</desc>
+  <defs>
+    <marker id="cm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6b82"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="560" fill="#f5f6f8"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <text x="48" y="58" font-size="22" font-weight="700" fill="#1c1c1e">CasaOS MCP — one protocol, several boundaries</text>
+    <text x="48" y="82" font-size="13.5" fill="#6b7280">Reconstructed from the public source. Tool responses are mapped back into the MCP shape, including errors.</text>
+
+    <!-- AI client -->
+    <rect x="48" y="160" width="220" height="150" rx="18" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="168" y="204" font-size="15" font-weight="650" fill="#1c1c1e" text-anchor="middle">AI assistant</text>
+    <text x="168" y="228" font-size="12.5" fill="#4b5563" text-anchor="middle">MCP client</text>
+    <rect x="92" y="250" width="132" height="32" rx="16" fill="#eef2f7"/>
+    <text x="158" y="271" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">stdio transport</text>
+
+    <!-- server -->
+    <rect x="352" y="128" width="316" height="214" rx="20" fill="#10233f"/>
+    <text x="380" y="172" font-size="16" font-weight="700" fill="#ffffff">CasaOS MCP server</text>
+    <text x="380" y="195" font-size="12.5" fill="#9fb6d8">TypeScript · Node.js · MCP SDK</text>
+    <g font-size="13" fill="#dbe7f7">
+      <text x="380" y="234">• tool schemas &amp; request dispatch</text>
+      <text x="380" y="260">• list / deploy / manage apps</text>
+      <text x="380" y="286">• error mapping (isError + text)</text>
+      <text x="380" y="312">• runtime validation next</text>
+    </g>
+
+    <!-- client boundary -->
+    <rect x="752" y="128" width="320" height="214" rx="18" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="912" y="168" font-size="15" font-weight="650" fill="#1c1c1e" text-anchor="middle">CasaOSClient</text>
+    <text x="912" y="190" font-size="12.5" fill="#6b7280" text-anchor="middle">transport handling kept out of the tool registry</text>
+    <rect x="780" y="216" width="264" height="44" rx="11" fill="#eef2f7"/>
+    <text x="912" y="243" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">HTTP reads · CasaOS grid data</text>
+    <rect x="780" y="272" width="264" height="44" rx="11" fill="#eef2f7"/>
+    <text x="912" y="299" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">SSH operations · remote actions</text>
+
+    <!-- host -->
+    <rect x="752" y="400" width="320" height="112" rx="18" fill="#ffffff" stroke="#d9dde4"/>
+    <text x="912" y="436" font-size="15" font-weight="650" fill="#1c1c1e" text-anchor="middle">CasaOS host</text>
+    <text x="912" y="460" font-size="12.5" fill="#4b5563" text-anchor="middle">Docker Compose · containers · x-casaos metadata</text>
+    <text x="912" y="482" font-size="12.5" fill="#4b5563" text-anchor="middle">native and legacy apps told apart</text>
+
+    <!-- arrows -->
+    <g fill="none" stroke="#5b6b82" stroke-width="2.2" marker-end="url(#cm-arrow)">
+      <path d="M268 208H342"/>
+      <path d="M258 262H300V342H342"/>
+      <path d="M668 236H742"/>
+      <path d="M912 342V390"/>
+    </g>
+
+    <rect x="48" y="404" width="640" height="104" rx="16" fill="#e9eef5"/>
+    <text x="72" y="436" font-size="13.5" font-weight="650" fill="#1c1c1e">Trust boundary</text>
+    <text x="72" y="458" font-size="12.5" fill="#334155">Remote operations can change server state. The public README recommends a dedicated unprivileged user;</text>
+    <text x="72" y="478" font-size="12.5" fill="#334155">the code still allows broad shell access, so constrained command validation is the next hardening step.</text>
+    <text x="72" y="496" font-size="11.5" fill="#6b7280">Experimental home-lab tool, not an enterprise security product.</text>
+  </g>
+</svg>

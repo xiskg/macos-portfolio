@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { isDev } from '../content/fileSystem.js'
 
 function MagneticText({ text, isTitle }) {
   const chars = text.split("")
@@ -60,13 +59,10 @@ function MagneticText({ text, isTitle }) {
 }
 
 export default function WelcomeWidget() {
-  const dev = isDev()
-  const word = dev ? "Workspace" : "Portfolio"
-
   return (
     <div className="welcome-widget">
       <MagneticText text="Hey, I'm João! Welcome to my" isTitle={false} />
-      <MagneticText text={word} isTitle={true} />
+      <MagneticText text="Portfolio" isTitle={true} />
       <div className="ww-bottom">Explore it like a Mac.</div>
     </div>
   )
