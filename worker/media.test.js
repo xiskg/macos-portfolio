@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import worker from './media.js'
 
-const url = 'https://dealmeida.me/product-design/assets/video/fastgovbid-walkthrough.mp4'
+const url = 'https://dealmeida.me/cases/fastgovbid/fastgovbid-walkthrough.mp4'
 const bytes = new Uint8Array(100).map((_, i) => i)
 const env = {ASSETS: {fetch: async request => new Response(request.method === 'HEAD' ? null : bytes, {
   headers: {'Content-Length': '100', 'Content-Type': 'video/mp4', ETag: '"video-v1"'},
